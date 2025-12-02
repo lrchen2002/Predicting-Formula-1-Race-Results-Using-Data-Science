@@ -313,7 +313,7 @@ print("CV RF RMSE (mean):", np.nanmean(rf_rmse_list))
 try:
     num_features = ["grid", "laps", "pit_total_ms", "avg_pit_stop", "constructor_points"]
     design = results[num_features].fillna(0).copy()
-    design = sm.add_constant(design)  # 加截距项
+    design = sm.add_constant(design)  
 
     vif_df = pd.DataFrame({
         "feature": design.columns,
